@@ -1,0 +1,118 @@
+{% extends "layout.html" %}
+{% block body %}
+<section class="result-band">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-11">
+        <div class="result-card prediction-result-card">
+          {% if result.status == "success" %}
+            <span class="badge text-bg-success mb-3">Analysis complete</span>
+            <h1>Soil Nutrient Analysis</h1>
+            <p class="text-secondary mb-1">Crop: <strong>{{ result.crop_name }}</strong></p>
+            <p class="text-secondary mb-4">{{ result.overall_message }}</p>
+
+            <div class="row g-3 my-3">
+              <div class="col-sm-4"><div class="metric-box"><span>Target N</span><strong>{{ result.target.N }}</strong></div></div>
+              <div class="col-sm-4"><div class="metric-box"><span>Target P</span><strong>{{ result.target.P }}</strong></div></div>
+              <div class="col-sm-4"><div class="metric-box"><span>Target K</span><strong>{{ result.target.K }}</strong></div></div>
+            </div>
+            <p class="small text-secondary mb-4">
+              Balanced range uses a configurable tolerance of +/- {{ result.tolerance }} units around each crop target.
+            </p>
+
+            <div class="nutrient-analysis-list" aria-label="Nutrient status details">
+              {% for nutrient in result.analysis %}
+                <article class="nutrient-analysis-card nutrient-{{ nutrient.status|lower }}">
+                  <div class="nutrient-card-header">
+                    <h2>{{ nutrient.name }}</h2>
+                    <span class="badge text-bg-{{ nutrient.badge_class }}">
+                      {{ nutrient.status_label }}{% if nutrient.status == "BALANCED" %} &#10003;{% endif %}
+                    </span>
+                  </div>
+                  <dl class="nutrient-detail-grid">
+                    <div>
+                      <dt>Current Value</dt>
+                      <dd>{{ nutrient.current }}</dd>
+                    </div>
+                    <div>
+                      <dt>Target Value</dt>
+                      <dd>{{ nutrient.target }}</dd>
+                    </div>
+                    <div>
+                      <dt>Difference</dt>
+                      <dd>{{ nutrient.difference }}</dd>
+                    </div>
+                    <div>
+                      <dt>Severity</dt>
+                      <dd>{{ nutrient.severity }}</dd>
+                    </div>
+                  </dl>
+                  <p class="small text-secondary mb-0">
+                    Balanced range: {{ nutrient.lower_limit }}-{{ nutrient.upper_limit }}
+                  </p>
+                </article>
+              {% endfor %}
+            </div>
+
+            <h2 class="section-heading mt-4">Overall Status</h2>
+            {% if result.overall_status == "balanced" %}
+              <div class="alert alert-success mb-4">{{ result.overall_message }}</div>
+            {% else %}
+              <div class="alert alert-warning mb-4">{{ result.overall_message }}</div>
+            {% endif %}
+
+            <h2 class="section-heading">Recommendations</h2>
+            <div class="recommendation-sections">
+              {% for section in result.recommendation_sections %}
+                <section class="recommendation-section recommendation-{{ section.status|lower }}">
+                  <div class="recommendation-section-header">
+                    <h3>{{ section.title }}</h3>
+                    <span class="badge text-bg-{{ section.badge_class }}">{{ section.status|title }}</span>
+                  </div>
+                  <p>{{ section.summary }}</p>
+                  <ul class="recommendation-list">
+                    {% for item in section["items"] %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                </section>
+              {% endfor %}
+            </div>
+          {% else %}
+            <span class="badge text-bg-warning mb-3">Action needed</span>
+            <h1>{{ result.message }}</h1>
+            {% if result.errors %}
+              <ul class="error-list">
+                {% for error in result.errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          {% endif %}
+
+          <div class="form-actions">
+            <a class="btn btn-primary" href="{{ url_for('fertilizer_recommendation') }}" data-ripple>Run another check</a>
+            <a class="btn btn-outline-secondary" href="{{ url_for('home') }}" data-ripple>Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  {% if result.status == "success" %}
+    <script type="application/json" id="prediction-history-record">
+      {{ {
+        "type": "Fertilizer",
+        "status": result.status,
+        "crop": result.crop_name,
+        "title": "Nutrient analysis for " ~ result.crop_name,
+        "confidence": none,
+        "confidenceStatus": result.overall_status,
+        "message": result.overall_message,
+        "analysis": result.analysis
+      }|tojson }}
+    </script>
+  {% endif %}
+{% endblock %}

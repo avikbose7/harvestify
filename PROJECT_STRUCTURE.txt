@@ -1,0 +1,155 @@
+﻿Folder PATH listing
+Volume serial number is 00000199 D821:D7C7
+C:\USERS\AVIKB\DOCUMENTS\CODEX\2026-06-23\ION\OUTPUTS\HARVESTIFY-MODERNIZED
+|   .env.example
+|   .gitignore
+|   CONTRIBUTING.md
+|   FULL_UPDATED_CODE.md
+|   LICENSE
+|   PROJECT_STRUCTURE.txt
+|   README.md
+|   requirements.txt
+|   RUN_WINDOWS_ANACONDA.md
+|   
++---app
+|   |   .env.example
+|   |   app.py
+|   |   config.py
+|   |   Procfile
+|   |   requirements-training.txt
+|   |   requirements.txt
+|   |   runtime.txt
+|   |   
+|   +---Data
+|   |       crop_npk_targets.json
+|   |       fertilizer_recommendations.json
+|   |       
+|   +---models
+|   |       plant_disease_model.pth
+|   |       RandomForest.pkl
+|   |       
+|   +---services
+|   |       crop_service.py
+|   |       disease_service.py
+|   |       fertilizer_service.py
+|   |       __init__.py
+|   |       
+|   +---static
+|   |   +---css
+|   |   |       app.css
+|   |   |       bootstrap.css
+|   |   |       font-awesome.min.css
+|   |   |       style.css
+|   |   |       
+|   |   +---images
+|   |   |       1.jpg
+|   |   |       2.jpg
+|   |   |       3.jpg
+|   |   |       5.jpg
+|   |   |       core.jpg
+|   |   |       crop_background.jpg
+|   |   |       farm_background.jpg
+|   |   |       farm_background_1.jpg
+|   |   |       favicon.ico
+|   |   |       harvestify-logo.svg
+|   |   |       logo.jpg
+|   |   |       logo.png
+|   |   |       move-top.png
+|   |   |       s2.jpg
+|   |   |       s3.jpg
+|   |   |       s4.jpg
+|   |   |       
+|   |   +---js
+|   |   |       app.js
+|   |   |       
+|   |   \---scripts
+|   |           cities.js
+|   |           
+|   +---templates
+|   |       crop-result.html
+|   |       crop.html
+|   |       disease-result.html
+|   |       disease.html
+|   |       error.html
+|   |       fertilizer-result.html
+|   |       fertilizer.html
+|   |       index.html
+|   |       layout.html
+|   |       test_components.html
+|   |       try_again.html
+|   |       
+|   +---tests
+|   |       test_crop_service.py
+|   |       test_disease_frontend.py
+|   |       test_disease_service.py
+|   |       test_fertilizer_service.py
+|   |       __init__.py
+|   |       
+|   +---training
+|   |   |   calibrate_confidence.py
+|   |   |   CROP_PROBLEM_TRAINING_README.md
+|   |   |   dataset_audit.py
+|   |   |   dataset_cleaning.py
+|   |   |   dataset_merge.py
+|   |   |   dataset_split.py
+|   |   |   disease_training_common.py
+|   |   |   DISEASE_TRAINING_README.md
+|   |   |   evaluate_disease_model.py
+|   |   |   evaluate_model.py
+|   |   |   export_model.py
+|   |   |   predict.py
+|   |   |   PRODUCTION_DISEASE_MODEL_README.md
+|   |   |   split_dataset.py
+|   |   |   test_inference_pipeline.py
+|   |   |   test_invalid_images.py
+|   |   |   test_model_accuracy.py
+|   |   |   train_disease_models.py
+|   |   |   train_model.py
+|   |   |   train_production_model.py
+|   |   |   __init__.py
+|   |   |   
+|   |   \---__pycache__
+|   |           disease_training_common.cpython-313.pyc
+|   |           
+|   \---utils
+|       |   disease.py
+|       |   gradcam.py
+|       |   helpers.py
+|       |   image_validation.py
+|       |   model.py
+|       |   problem_taxonomy.py
+|       |   __init__.py
+|       |   
+|       \---__pycache__
+|               problem_taxonomy.cpython-313.pyc
+|               __init__.cpython-313.pyc
+|               
++---Data-processed
+|       crop_recommendation.csv
+|       fertilizer.csv
+|       
++---data
+|       india_locations.json
+|       
++---Data-raw
+|       cpdata.csv
+|       Fertilizer.csv
+|       FertilizerData.csv
+|       MergeFileCrop.csv
+|       raw_districtwise_yield_data.csv
+|       
++---models
+|       DecisionTree.pkl
+|       NBClassifier.pkl
+|       plant_disease_model.pth
+|       RandomForest.pkl
+|       SVMClassifier.pkl
+|       XGBoost.pkl
+|       
+\---notebooks
+        Crop_data_prep.ipynb
+        Crop_data_preparation.ipynb
+        Crop_Recommendation_Model.ipynb
+        Final_recommendationdata_creation.ipynb
+        plant-disease-classification-resnet-99-2.ipynb
+        

@@ -1,0 +1,136 @@
+{% extends "layout.html" %}
+{% block body %}
+<section class="dashboard-band">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <p class="eyebrow mb-2">Agriculture decision support</p>
+        <h1 class="display-title">Harvestify Dashboard</h1>
+        <p class="lead text-secondary mb-4">
+          Recommend crops, balance nutrients, and screen plant leaf images with safer validation gates.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-primary" href="{{ url_for('crop_recommend') }}" data-ripple>Start crop check</a>
+          <a class="btn btn-outline-primary" href="{{ url_for('disease_prediction') }}" data-ripple>Upload leaf image</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="status-panel{% if not debug_mode %} product-panel{% endif %}">
+          {% if debug_mode %}
+            <h2 class="panel-title">Runtime Status</h2>
+            {% for name, status in model_status.items() %}
+              <div class="status-row">
+                <span class="text-capitalize">{{ name }}</span>
+                {% if status.available %}
+                  <span class="badge text-bg-success">Ready</span>
+                {% else %}
+                  <span class="badge text-bg-warning">Needs attention</span>
+                {% endif %}
+              </div>
+              {% if status.error %}
+                <p class="small text-secondary mb-3">{{ status.error }}</p>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            <p class="eyebrow mb-2">Decision workspace</p>
+            <h2 class="panel-title">Plan with cleaner field insights</h2>
+            <p class="text-secondary mb-3">
+              Move from soil readings to crop, fertilizer, and leaf-image guidance in one focused dashboard.
+            </p>
+            <div class="status-row">
+              <span>Crop planning</span>
+              <span class="badge text-bg-success">Available</span>
+            </div>
+            <div class="status-row">
+              <span>Nutrient guidance</span>
+              <span class="badge text-bg-success">Available</span>
+            </div>
+            <div class="status-row">
+              <span>Leaf screening</span>
+              <span class="badge text-bg-success">Available</span>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="dashboard-stat-grid mb-5" aria-label="Harvestify summary">
+    <article class="summary-card">
+      <span>Total Crops Supported</span>
+      <strong>22</strong>
+      <small>Crop-aware fertilizer targets</small>
+    </article>
+    <article class="summary-card">
+      <span>Diseases Supported</span>
+      <strong>38</strong>
+      <small>Crop-filtered disease classes</small>
+    </article>
+    <article class="summary-card">
+      <span>Model Accuracy</span>
+      <strong>Evaluate</strong>
+      <small>Use the included test scripts</small>
+    </article>
+    <article class="summary-card">
+      <span>Predictions Made</span>
+      <strong data-history-count>0</strong>
+      <small>Stored locally on this browser</small>
+    </article>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <article class="feature-card h-100">
+        <img src="{{ url_for('static', filename='images/s3.jpg') }}" alt="Crop field" class="feature-img" loading="lazy">
+        <div class="p-4">
+          <h2>Crop Recommendation</h2>
+          <p>Use soil nutrients, pH, rainfall, and live weather to suggest a crop.</p>
+          <a class="stretched-link" href="{{ url_for('crop_recommend') }}">Open crop tool</a>
+        </div>
+      </article>
+    </div>
+    <div class="col-md-4">
+      <article class="feature-card h-100">
+        <img src="{{ url_for('static', filename='images/s2.jpg') }}" alt="Fertilizer planning" class="feature-img" loading="lazy">
+        <div class="p-4">
+          <h2>Fertilizer Suggestion</h2>
+          <p>Compare current NPK values with crop targets and get nutrient guidance.</p>
+          <a class="stretched-link" href="{{ url_for('fertilizer_recommendation') }}">Open fertilizer tool</a>
+        </div>
+      </article>
+    </div>
+    <div class="col-md-4">
+      <article class="feature-card h-100">
+        <img src="{{ url_for('static', filename='images/s4.jpg') }}" alt="Plant leaf inspection" class="feature-img" loading="lazy">
+        <div class="p-4">
+          <h2>Disease Detection</h2>
+          <p>Screen uploaded plant images with clear confidence guidance.</p>
+          <a class="stretched-link" href="{{ url_for('disease_prediction') }}">Open disease tool</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="history-section">
+    <div class="history-header">
+      <div>
+        <p class="eyebrow mb-2">Local activity</p>
+        <h2 class="section-heading mb-1">Recent Predictions</h2>
+        <p class="text-secondary mb-0" data-history-status>Prediction history is saved only in this browser.</p>
+      </div>
+      <button class="btn btn-outline-danger btn-sm" type="button" data-clear-history data-ripple>Clear history</button>
+    </div>
+    <div class="history-grid" data-prediction-history-list>
+      <div class="history-empty">
+        <strong>No predictions yet.</strong>
+        <span>Your crop, fertilizer, and disease results will appear here after you run a check.</span>
+      </div>
+    </div>
+    <div class="history-detail d-none" data-history-detail aria-live="polite"></div>
+  </div>
+</section>
+{% endblock %}

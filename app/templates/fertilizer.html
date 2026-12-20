@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block body %}
+<section class="tool-band">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-xl-9">
+        <div class="tool-header">
+          <p class="eyebrow mb-2">Nutrient balance</p>
+          <h1>Fertilizer Suggestion</h1>
+          <p>
+            Compare soil NPK readings with the selected crop target.
+            Values within +/- {{ fertilizer_tolerance }} units are treated as balanced.
+          </p>
+        </div>
+
+        <form class="tool-card" method="post" action="{{ url_for('fert_recommend') }}" data-loading-form novalidate>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label" for="nitrogen">Nitrogen</label>
+              <input class="form-control" id="nitrogen" name="nitrogen" type="number" min="0" max="1000" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="phosphorous">Phosphorous</label>
+              <input class="form-control" id="phosphorous" name="phosphorous" type="number" min="0" max="1000" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="pottasium">Potassium</label>
+              <input class="form-control" id="pottasium" name="pottasium" type="number" min="0" max="1000" required>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label" for="cropname">Crop</label>
+              <select class="form-select" id="cropname" name="cropname" required>
+                <option value="">Choose crop</option>
+                {% for crop in crops %}
+                  <option value="{{ crop }}">{{ crop|title }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" data-ripple>
+              <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+              Suggest fertilizer
+            </button>
+            <button class="btn btn-outline-secondary" type="reset" data-ripple>Reset</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

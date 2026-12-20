@@ -1,0 +1,35 @@
+{
+  "augmentation_used_for_training": [
+    "random_rotation",
+    "horizontal_flip",
+    "vertical_flip",
+    "random_zoom",
+    "random_crop",
+    "brightness_adjustment",
+    "contrast_adjustment",
+    "hue_saturation_adjustment",
+    "gaussian_noise",
+    "gaussian_blur",
+    "motion_blur",
+    "random_shadow",
+    "random_perspective",
+    "clahe_optional",
+    "cutmix",
+    "mixup"
+  ],
+  "color_mode": "rgb",
+  "confidence_thresholds": {
+    "high": 0.85,
+    "minimum_final_prediction": 0.8,
+    "top3": 0.6
+  },
+  "image_size": [
+    224,
+    224
+  ],
+  "input_pixel_range": "0_255",
+  "model_name": "EfficientNetV2B3",
+  "preprocessing_function": "efficientnet_v2",
+  "preprocessing_inside_model": true,
+  "temperature": 1.0
+}

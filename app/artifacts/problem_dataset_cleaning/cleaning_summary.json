@@ -1,0 +1,144 @@
+{
+  "accepted_images": 66218,
+  "class_counts": {
+    "Apple___Apple_scab": 2504,
+    "Apple___Black_rot": 2453,
+    "Apple___Cedar_apple_rust": 1978,
+    "Apple___Healthy": 2496,
+    "Corn___Cercospora_leaf_spot_Gray_leaf_spot": 2046,
+    "Corn___Common_rust": 2384,
+    "Corn___Healthy": 2040,
+    "Corn___Northern_Leaf_Blight": 2379,
+    "Grape___Black_rot": 2356,
+    "Grape___Esca_Black_Measles": 2391,
+    "Grape___Healthy": 2098,
+    "Grape___Leaf_blight": 2151,
+    "Pepper_bell___Bacterial_spot": 2387,
+    "Pepper_bell___Healthy": 2437,
+    "Potato___Early_blight": 2421,
+    "Potato___Healthy": 1898,
+    "Potato___Late_blight": 2414,
+    "Strawberry___Healthy": 2251,
+    "Strawberry___Leaf_scorch": 2212,
+    "Tomato___Bacterial_spot": 2121,
+    "Tomato___Early_blight": 2400,
+    "Tomato___Healthy": 2316,
+    "Tomato___Late_blight": 2297,
+    "Tomato___Leaf_Mold": 2350,
+    "Tomato___Mosaic_virus": 2123,
+    "Tomato___Septoria_leaf_spot": 2179,
+    "Tomato___Spider_mites": 2169,
+    "Tomato___Target_Spot": 2232,
+    "Tomato___Yellow_Leaf_Curl_Virus": 2293,
+    "Unknown___Blurry_image": 440,
+    "Unknown___Unsupported_crop": 2
+  },
+  "class_schema": {
+    "extra_classes": [],
+    "missing_required_classes": [
+      "Pest___Aphid",
+      "Pest___Mealybug",
+      "Pest___Scale_insect",
+      "Pest___Spider_mite",
+      "Pest___Whitefly",
+      "Unknown___Animal",
+      "Unknown___Building",
+      "Unknown___Dark_image",
+      "Unknown___Food",
+      "Unknown___Human",
+      "Unknown___Multiple_unclear_objects",
+      "Unknown___Non_leaf",
+      "Unknown___Overexposed_image",
+      "Unknown___Random_object",
+      "Unknown___Unclear_image",
+      "Unknown___Vehicle"
+    ],
+    "present_count": 31,
+    "required_count": 47
+  },
+  "dry_run": false,
+  "low_count_classes": [
+    {
+      "class_name": "Pest___Mealybug",
+      "count": 0
+    },
+    {
+      "class_name": "Pest___Aphid",
+      "count": 0
+    },
+    {
+      "class_name": "Pest___Whitefly",
+      "count": 0
+    },
+    {
+      "class_name": "Pest___Scale_insect",
+      "count": 0
+    },
+    {
+      "class_name": "Pest___Spider_mite",
+      "count": 0
+    },
+    {
+      "class_name": "Unknown___Non_leaf",
+      "count": 0
+    },
+    {
+      "class_name": "Unknown___Human",
+      "count": 0
+    },
+    {
+      "class_name": "Unknown___Animal",
+      "count": 0
+    },
+    {
+      "class_name": "Unknown___Vehicle",
+      "count": 0
+    },
+    {
+      "class_name": "Unknown___Building",
+      "count": 0
+    },
+    {
+      "class_name": "Unknown___Food",
+      "count": 0
+    },
+    {
+      "class_name": "Unknown___Random_object",
+      "count": 0
+    },
+    {
+      "class_name": "Unknown___Multiple_unclear_objects",
+      "count": 0
+    },
+    {
+      "class_name": "Unknown___Unsupported_crop",
+      "count": 2
+    },
+    {
+      "class_name": "Unknown___Dark_image",
+      "count": 0
+    },
+    {
+      "class_name": "Unknown___Overexposed_image",
+      "count": 0
+    },
+    {
+      "class_name": "Unknown___Unclear_image",
+      "count": 0
+    }
+  ],
+  "max_images_per_class": 0,
+  "notes": [
+    "Wrong labels and subtle symptom confusion require human review; see accepted_images.csv.",
+    "Add real field images for pest and unknown classes before final training.",
+    "Classes below 300 images are flagged because they are likely to underperform."
+  ],
+  "output_dir": "data\\disease_pipeline\\cleaned",
+  "phash_distance_threshold": 4,
+  "rejected_images": 5406,
+  "source_dir": "data\\disease_pipeline\\merged",
+  "target_size": [
+    224,
+    224
+  ]
+}

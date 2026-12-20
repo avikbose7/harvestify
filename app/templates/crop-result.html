@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+{% block body %}
+<section class="result-band">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="result-card prediction-result-card">
+          {% if result.status == "success" %}
+            <span class="badge text-bg-success mb-3">Success</span>
+            <h1>Recommended crop: {{ result.prediction|title }}</h1>
+            {% if debug_mode and result.weather_status_message %}
+              <div class="alert {% if result.weather_source == 'openweather' %}alert-info{% elif result.weather_source == 'manual_fallback' %}alert-warning{% else %}alert-success{% endif %} mt-3" role="status">
+                {{ result.weather_status_message }}
+                {% if result.weather_fallback_reason %}
+                  <span class="d-block small mt-1">{{ result.weather_fallback_reason }}</span>
+                {% endif %}
+              </div>
+            {% endif %}
+            <div class="row g-3 mt-3">
+              <div class="col-sm-4">
+                <div class="metric-box">
+                  <span>State</span>
+                  <strong>{{ result.state }}</strong>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="metric-box">
+                  <span>City</span>
+                  <strong>{{ result.city }}</strong>
+                </div>
+              </div>
+              {% if debug_mode %}
+                <div class="col-sm-4">
+                  <div class="metric-box">
+                    <span>Weather query</span>
+                    <strong>{{ result.weather_query }}</strong>
+                  </div>
+                </div>
+              {% endif %}
+              <div class="col-sm-4">
+                <div class="metric-box">
+                  <span>Temperature</span>
+                  <strong>{{ result.temperature }} C</strong>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="metric-box">
+                  <span>Humidity</span>
+                  <strong>{{ result.humidity }}%</strong>
+                </div>
+              </div>
+              {% if debug_mode %}
+                <div class="col-sm-4">
+                  <div class="metric-box">
+                    <span>Weather source</span>
+                    <strong>{{ result.weather_source|replace("_", " ")|title }}</strong>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+          {% else %}
+            <span class="badge text-bg-warning mb-3">Action needed</span>
+            <h1>{{ result.message }}</h1>
+            {% if result.errors %}
+              <ul class="error-list">
+                {% for error in result.errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          {% endif %}
+
+          <div class="form-actions">
+            <a class="btn btn-primary" href="{{ url_for('crop_recommend') }}" data-ripple>Run another check</a>
+            <a class="btn btn-outline-secondary" href="{{ url_for('home') }}" data-ripple>Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  {% if result.status == "success" %}
+    <script type="application/json" id="prediction-history-record">
+      {{ {
+        "type": "Crop",
+        "status": result.status,
+        "crop": result.prediction|title,
+        "title": "Recommended crop: " ~ (result.prediction|title),
+        "confidence": none,
+        "confidenceStatus": "recommendation",
+        "message": "Location: " ~ result.city ~ ", " ~ result.state ~ ", temperature: " ~ result.temperature ~ " C, humidity: " ~ result.humidity ~ "%"
+      }|tojson }}
+    </script>
+  {% endif %}
+{% endblock %}

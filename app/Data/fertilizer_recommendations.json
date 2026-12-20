@@ -1,0 +1,106 @@
+{
+  "BALANCED": {
+    "summary": "No major correction required.",
+    "recommendations": [
+      "No major correction required.",
+      "Continue regular soil testing.",
+      "Apply maintenance fertilizer according to the crop growth stage."
+    ]
+  },
+  "N": {
+    "LOW": {
+      "label": "Nitrogen Deficiency",
+      "summary": "Nitrogen is deficient and should be increased carefully.",
+      "recommendations": [
+        "Apply Urea in split doses.",
+        "Apply Ammonium Sulphate or Calcium Ammonium Nitrate if suitable for the soil and crop stage.",
+        "Add well-decomposed farmyard manure or compost.",
+        "Split nitrogen application instead of applying the full dose at once.",
+        "Retest soil after correction."
+      ]
+    },
+    "BALANCED": {
+      "label": "Nitrogen",
+      "summary": "Nitrogen is within the recommended range.",
+      "recommendations": [
+        "No correction required for nitrogen.",
+        "Continue regular soil testing.",
+        "Apply maintenance fertilizer according to the crop growth stage."
+      ]
+    },
+    "HIGH": {
+      "label": "Nitrogen Excess",
+      "summary": "Nitrogen is above the recommended range and should not be increased.",
+      "recommendations": [
+        "Stop applying urea and nitrogen-rich fertilizers.",
+        "Avoid fresh manure and coffee grounds.",
+        "Avoid nitrogen-fixing crops as a correction for excess nitrogen.",
+        "Retest soil before applying nitrogen again."
+      ]
+    }
+  },
+  "P": {
+    "LOW": {
+      "label": "Phosphorous Deficiency",
+      "summary": "Phosphorous is deficient and should be increased.",
+      "recommendations": [
+        "Apply DAP where both nitrogen and phosphorous are needed.",
+        "Apply SSP where sulphur and phosphorous are useful.",
+        "Apply rock phosphate for slower-release phosphorous in suitable soils.",
+        "Use bone meal as an organic phosphorous source where appropriate.",
+        "Retest soil after correction."
+      ]
+    },
+    "BALANCED": {
+      "label": "Phosphorous",
+      "summary": "Phosphorous is within the recommended range.",
+      "recommendations": [
+        "No correction required for phosphorous.",
+        "Continue regular soil testing.",
+        "Apply maintenance fertilizer according to the crop growth stage."
+      ]
+    },
+    "HIGH": {
+      "label": "Phosphorous Excess",
+      "summary": "Phosphorous is above the recommended range and should not be increased.",
+      "recommendations": [
+        "Avoid DAP, SSP, rock phosphate, and bone meal.",
+        "Avoid excess manure.",
+        "Apply only nutrients that are deficient.",
+        "Retest soil before applying phosphorous again."
+      ]
+    }
+  },
+  "K": {
+    "LOW": {
+      "label": "Potassium Deficiency",
+      "summary": "Potassium is deficient and should be increased.",
+      "recommendations": [
+        "Apply Muriate of Potash.",
+        "Apply Sulphate of Potash where chloride-sensitive crops or soils require it.",
+        "Apply Potassium nitrate if both potassium and nitrogen are needed.",
+        "Use wood ash only if soil pH is suitable.",
+        "Retest soil after correction."
+      ]
+    },
+    "BALANCED": {
+      "label": "Potassium",
+      "summary": "Potassium is within the recommended range.",
+      "recommendations": [
+        "No correction required for potassium.",
+        "Continue regular soil testing.",
+        "Apply maintenance fertilizer according to the crop growth stage."
+      ]
+    },
+    "HIGH": {
+      "label": "Potassium Excess",
+      "summary": "Potassium is above the recommended range and should not be increased.",
+      "recommendations": [
+        "Avoid MOP, SOP, potash fertilizers, and wood ash.",
+        "Retest soil before applying potassium again.",
+        "Monitor calcium and magnesium imbalance risk.",
+        "Apply only nutrients that are deficient."
+      ]
+    }
+  }
+}

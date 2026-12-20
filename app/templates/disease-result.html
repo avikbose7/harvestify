@@ -1,0 +1,351 @@
+{% extends "layout.html" %}
+{% block body %}
+<section class="result-band">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="result-card prediction-result-card">
+          {% if result.status == "success" %}
+            {% if result.confidence_status == "high_confidence" %}
+              <span class="confidence-badge confidence-high mb-3">High confidence</span>
+            {% else %}
+              <span class="confidence-badge confidence-medium mb-3">Review recommended</span>
+            {% endif %}
+            <h1>{{ result.diagnosis or result.disease_name }}</h1>
+            <p class="text-secondary">
+              Crop detected: {{ result.crop_detected }} · Problem type: {{ result.problem_type or "Disease" }}
+            </p>
+
+            {% if result.warning %}
+              <div class="alert alert-warning">{{ result.warning }}</div>
+            {% endif %}
+
+            <div class="row g-3 my-3">
+              <div class="col-sm-3">
+                <div class="metric-box">
+                  <span>Crop confidence</span>
+                  <strong>{{ result.crop_confidence }}%</strong>
+                </div>
+              </div>
+              <div class="col-sm-3">
+                <div class="metric-box">
+                  <span>Diagnosis confidence</span>
+                  <strong>{{ result.confidence }}%</strong>
+                </div>
+              </div>
+              <div class="col-sm-3">
+                <div class="metric-box">
+                  <span>Confidence status</span>
+                  <strong>{{ result.confidence_status|replace("_", " ")|title }}</strong>
+                </div>
+              </div>
+              <div class="col-sm-3">
+                <div class="metric-box">
+                  <span>Problem type</span>
+                  <strong>{{ result.problem_type or "Disease" }}</strong>
+                </div>
+              </div>
+              <div class="col-sm-3">
+                <div class="metric-box">
+                  <span>Image validation</span>
+                  <strong>{{ result.image_confidence }}%</strong>
+                </div>
+              </div>
+            </div>
+
+            {% if result.gradcam_heatmap %}
+              <div class="gradcam-panel my-4">
+                <div>
+                  <h2 class="section-heading">Leaf Focus Heatmap</h2>
+                  <p class="text-secondary mb-0">Highlighted areas show where the prediction focused on the leaf image.</p>
+                </div>
+                <img src="{{ result.gradcam_heatmap }}" alt="Grad-CAM heatmap for disease prediction" class="gradcam-image">
+              </div>
+            {% endif %}
+
+            {% if result.top_predictions %}
+              <h2 class="section-heading">Top 3 Predictions</h2>
+              <div class="top-prediction-list">
+                {% for item in result.top_predictions %}
+                  {% set low_candidate = item.confidence < 60 %}
+                  <article class="top-prediction-row{% if low_candidate %} top-prediction-row-candidate{% endif %}">
+                    <div>
+                      <span>{{ item.diagnosis or item.disease_name }}</span>
+                      {% if low_candidate %}
+                        <small class="candidate-note">Possible match only, not a confirmed diagnosis.</small>
+                      {% endif %}
+                      <small>{{ item.crop_detected }} · {{ item.problem_type or "Disease" }}</small>
+                    </div>
+                    <div class="top-prediction-score">
+                      <strong class="confidence-chip">{{ item.confidence }}%</strong>
+                      {% if low_candidate %}
+                        <small class="candidate-note">Below prediction threshold</small>
+                      {% endif %}
+                      <div class="prediction-meter" aria-hidden="true">
+                        <span style="width: {{ item.confidence }}%"></span>
+                      </div>
+                    </div>
+                  </article>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {% if result.reason %}
+              <h2 class="section-heading mt-4">Reason</h2>
+              <p>{{ result.reason }}</p>
+            {% endif %}
+
+            <div class="row g-3 mt-3">
+              {% if result.severity %}
+                <div class="col-md-4">
+                  <div class="metric-box">
+                    <span>Disease severity</span>
+                    <strong>{{ result.severity }}</strong>
+                  </div>
+                </div>
+              {% endif %}
+              {% if result.confidence_status %}
+                <div class="col-md-4">
+                  <div class="metric-box">
+                    <span>Model confidence</span>
+                    <strong>{{ result.confidence_status|replace("_", " ")|title }}</strong>
+                  </div>
+                </div>
+              {% endif %}
+              {% if result.problem_type %}
+                <div class="col-md-4">
+                  <div class="metric-box">
+                    <span>Problem category</span>
+                    <strong>{{ result.problem_type }}</strong>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="recommendation-sections mt-4">
+              {% if result.symptoms_visible %}
+                <section class="recommendation-section recommendation-balanced">
+                  <div class="recommendation-section-header"><h3>Symptoms</h3></div>
+                  <ul class="recommendation-list">
+                    {% for item in result.symptoms_visible %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                </section>
+              {% endif %}
+              {% if result.causes %}
+                <section class="recommendation-section recommendation-balanced">
+                  <div class="recommendation-section-header"><h3>Causes</h3></div>
+                  <ul class="recommendation-list">
+                    {% for item in result.causes %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                </section>
+              {% endif %}
+              {% if result.organic_treatment %}
+                <section class="recommendation-section recommendation-balanced">
+                  <div class="recommendation-section-header"><h3>Organic Treatment</h3></div>
+                  <ul class="recommendation-list">
+                    {% for item in result.organic_treatment %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                </section>
+              {% endif %}
+              {% if result.chemical_treatment %}
+                <section class="recommendation-section recommendation-high">
+                  <div class="recommendation-section-header"><h3>Chemical Treatment</h3></div>
+                  <ul class="recommendation-list">
+                    {% for item in result.chemical_treatment %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                </section>
+              {% endif %}
+              {% if result.prevention_tips %}
+                <section class="recommendation-section recommendation-balanced">
+                  <div class="recommendation-section-header"><h3>Prevention Tips</h3></div>
+                  <ul class="recommendation-list">
+                    {% for item in result.prevention_tips %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                </section>
+              {% endif %}
+              {% if result.recommended_fertilizers %}
+                <section class="recommendation-section recommendation-low">
+                  <div class="recommendation-section-header"><h3>Recommended Fertilizers</h3></div>
+                  <ul class="recommendation-list">
+                    {% for item in result.recommended_fertilizers %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                </section>
+              {% endif %}
+              {% if result.recommended_pesticides %}
+                <section class="recommendation-section recommendation-high">
+                  <div class="recommendation-section-header"><h3>Recommended Pesticides</h3></div>
+                  <ul class="recommendation-list">
+                    {% for item in result.recommended_pesticides %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                </section>
+              {% endif %}
+            </div>
+
+            {% if result.treatment and not result.organic_treatment and not result.chemical_treatment %}
+              <h2 class="section-heading">Treatment and Prevention</h2>
+              <ul class="recommendation-list">
+                {% for item in result.treatment %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% elif result.explanation_suppressed %}
+              <div class="alert alert-info mt-4">
+                Treatment details are shown only when prediction confidence is high enough.
+              </div>
+            {% endif %}
+          {% else %}
+            {% if result.status == "low_confidence_prediction" %}
+              <span class="confidence-badge confidence-medium mb-3">Top 3 only</span>
+              <h1>Problem could not be predicted confidently.</h1>
+            {% elif result.status == "uncertain_prediction" %}
+              <span class="confidence-badge confidence-low mb-3">Low confidence</span>
+              <h1>Problem could not be predicted confidently.</h1>
+            {% elif result.status == "unknown_prediction" %}
+              <span class="confidence-badge confidence-medium mb-3">Unknown image</span>
+              <h1>Unsupported or unclear image.</h1>
+            {% elif result.status == "unknown_crop" %}
+              <span class="confidence-badge confidence-medium mb-3">Crop not verified</span>
+              <h1>Crop could not be identified confidently.</h1>
+            {% elif result.status == "model_unavailable" %}
+              <span class="confidence-badge confidence-low mb-3">Temporarily unavailable</span>
+              <h1>Disease prediction is temporarily unavailable.</h1>
+            {% else %}
+              <span class="confidence-badge confidence-medium mb-3">Invalid image</span>
+              <h1>Please upload only a clear plant or leaf image.</h1>
+            {% endif %}
+
+            <p class="text-secondary">{{ result.message }}</p>
+            {% if result.warningMessage %}
+              <div class="alert alert-warning">{{ result.warningMessage }}</div>
+            {% endif %}
+            {% set uncertain_result = result.status in ["low_confidence_prediction", "uncertain_prediction", "unknown_crop", "unsupported_crop", "unknown_prediction"] %}
+            {% if result.crop_detected %}
+              <div class="row g-3 my-3">
+                <div class="col-sm-4">
+                  <div class="metric-box">
+                    <span>{% if uncertain_result %}Top crop candidate{% else %}Crop detected{% endif %}</span>
+                    <strong>
+                      {{ result.crop_detected }}{% if uncertain_result %} (not confirmed){% endif %}
+                    </strong>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="metric-box">
+                    <span>Crop confidence</span>
+                    <strong>{{ result.crop_confidence }}%</strong>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="metric-box">
+                    <span>Image validation</span>
+                    <strong>{{ result.image_confidence }}%</strong>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+            {% if result.problem_type %}
+              <div class="metric-box my-3">
+                <span>{% if uncertain_result %}Top candidate type{% else %}Problem type{% endif %}</span>
+                <strong>
+                  {% if uncertain_result and result.problem_type == "Healthy" %}
+                    Healthy candidate, not confirmed
+                  {% elif uncertain_result %}
+                    {{ result.problem_type }} candidate
+                  {% else %}
+                    {{ result.problem_type }}
+                  {% endif %}
+                </strong>
+              </div>
+            {% endif %}
+            {% if result.confidence %}
+              <div class="metric-box my-3">
+                <span>{% if uncertain_result %}Candidate confidence{% else %}Prediction confidence{% endif %}</span>
+                <strong>{{ result.confidence }}%</strong>
+              </div>
+            {% endif %}
+            {% if result.top_predictions %}
+              <h2 class="section-heading">
+                {% if uncertain_result %}Top 3 Possible Matches{% else %}Top 3 Possible Results{% endif %}
+              </h2>
+              <div class="top-prediction-list">
+                {% for item in result.top_predictions %}
+                  {% set low_candidate = uncertain_result or item.confidence < 60 %}
+                  <article class="top-prediction-row{% if low_candidate %} top-prediction-row-candidate{% endif %}">
+                    <div>
+                      <span>{{ item.diagnosis or item.disease_name }}</span>
+                      {% if low_candidate %}
+                        <small class="candidate-note">Possible match only, not a confirmed diagnosis.</small>
+                      {% endif %}
+                      <small>{{ item.crop_detected }} · {{ item.problem_type or "Disease" }}</small>
+                    </div>
+                    <div class="top-prediction-score">
+                      <strong class="confidence-chip">{{ item.confidence }}%</strong>
+                      {% if low_candidate %}
+                        <small class="candidate-note">Below prediction threshold</small>
+                      {% endif %}
+                      <div class="prediction-meter" aria-hidden="true">
+                        <span style="width: {{ item.confidence }}%"></span>
+                      </div>
+                    </div>
+                  </article>
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% if result.status in ["low_confidence_prediction", "uncertain_prediction", "unknown_crop", "unsupported_crop", "unknown_prediction"] %}
+              <h2 class="section-heading mt-4">Tips for a Better Image</h2>
+              <ul class="recommendation-list">
+                <li>Upload a clear close-up image of a single leaf.</li>
+                <li>Use natural daylight and avoid harsh shadows or flash glare.</li>
+                <li>Keep the leaf in focus and make disease symptoms visible.</li>
+                <li>Avoid distant crop-field photos, multiple unclear leaves, or non-leaf objects.</li>
+              </ul>
+            {% endif %}
+            {% if result.errors %}
+              <ul class="error-list">
+                {% for error in result.errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          {% endif %}
+
+          <div class="form-actions">
+            <a class="btn btn-primary" href="{{ url_for('disease_prediction') }}" data-ripple>Try another image</a>
+            <a class="btn btn-outline-secondary" href="{{ url_for('home') }}" data-ripple>Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  {% if result.status in ["success", "low_confidence_prediction", "uncertain_prediction", "unknown_prediction"] %}
+    <script type="application/json" id="prediction-history-record">
+      {{ {
+        "type": result.problem_type or "Disease",
+        "status": result.status,
+        "crop": result.crop_detected or "Unknown crop",
+        "title": result.diagnosis or result.disease_name or "Crop problem prediction",
+        "confidence": result.confidence or result.diseaseConfidence or 0,
+        "confidenceStatus": result.confidence_status or result.confidenceStatus or result.status,
+        "message": result.message,
+        "top3": result.top_predictions or []
+      }|tojson }}
+    </script>
+  {% endif %}
+{% endblock %}

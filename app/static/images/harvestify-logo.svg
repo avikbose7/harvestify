@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Harvestify</title>
+  <desc id="desc">Modern agriculture and AI logo with a leaf, crop field, and circuit pattern.</desc>
+  <defs>
+    <linearGradient id="fieldGradient" x1="20" y1="108" x2="108" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15803d"/>
+      <stop offset="0.48" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+    <linearGradient id="leafGradient" x1="34" y1="78" x2="96" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16a34a"/>
+      <stop offset="1" stop-color="#86efac"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="#0f172a"/>
+  <circle cx="98" cy="30" r="21" fill="#123524"/>
+  <path d="M22 92c20-23 51-34 84-35v41c-28-1-57 2-84 18V92Z" fill="url(#fieldGradient)" filter="url(#softShadow)"/>
+  <path d="M28 103c21-12 48-17 78-16" fill="none" stroke="#dcfce7" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <path d="M34 91c20-9 44-13 72-12" fill="none" stroke="#bbf7d0" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+  <path d="M44 78c17-5 37-8 58-8" fill="none" stroke="#f0fdf4" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M35 69c7-30 33-48 66-47 1 34-22 61-58 63-4 0-8-8-8-16Z" fill="url(#leafGradient)" filter="url(#softShadow)"/>
+  <path d="M46 73c12-18 28-31 50-43" fill="none" stroke="#ecfdf5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M63 55c-2-8-7-15-14-20M75 46c5-5 11-8 19-11" fill="none" stroke="#dcfce7" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <path d="M84 61h16v-9h10M89 72h20M90 83h13v10h9" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="111" cy="52" r="4" fill="#38bdf8"/>
+  <circle cx="112" cy="93" r="4" fill="#38bdf8"/>
+  <circle cx="109" cy="72" r="4" fill="#7dd3fc"/>
+</svg>

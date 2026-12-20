@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+{% block body %}
+<section class="tool-band">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-xl-9">
+        <div class="tool-header">
+          <p class="eyebrow mb-2">Crop planning</p>
+          <h1>Crop Recommendation</h1>
+          <p>Enter soil readings and location details to estimate a suitable crop.</p>
+        </div>
+
+        {% if debug_mode %}
+          {% if weather_enabled %}
+            <div class="alert alert-info weather-status-card" role="status">
+              Developer mode: live weather integration is enabled.
+            </div>
+          {% else %}
+            <div class="alert alert-warning weather-status-card" role="status">
+              Developer mode: live weather integration is disabled.
+            </div>
+          {% endif %}
+        {% endif %}
+
+        <form class="tool-card" method="post" action="{{ url_for('crop_prediction') }}" data-loading-form novalidate>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label" for="nitrogen">Nitrogen</label>
+              <input class="form-control" id="nitrogen" name="nitrogen" type="number" min="0" max="300" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="phosphorous">Phosphorous</label>
+              <input class="form-control" id="phosphorous" name="phosphorous" type="number" min="0" max="300" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="pottasium">Potassium</label>
+              <input class="form-control" id="pottasium" name="pottasium" type="number" min="0" max="300" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="ph">Soil pH</label>
+              <input class="form-control" id="ph" name="ph" type="number" min="0" max="14" step="0.1" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="rainfall">Rainfall (mm)</label>
+              <input class="form-control" id="rainfall" name="rainfall" type="number" min="0.01" max="5000" step="0.1" required>
+            </div>
+            <div class="col-12">
+              <div class="location-picker" data-location-picker data-debug-mode="{{ 'true' if debug_mode else 'false' }}" data-locations='{{ (locations|default({}))|tojson }}'>
+                <div class="location-picker-header">
+                  <div>
+                    <h2>Weather location</h2>
+                    <p>Choose an agricultural region so weather lookup uses City, State, India.</p>
+                  </div>
+                  <div class="location-picker-actions">
+                    <span class="location-badge d-none" data-location-badge></span>
+                    <button class="btn btn-outline-primary btn-sm" type="button" data-use-location data-ripple>
+                      Use My Current Location
+                    </button>
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="state-search">State *</label>
+                    <div class="searchable-select" data-searchable-state>
+                      <span class="field-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 2 4 5.5v6.8c0 5 3.4 9.5 8 10.7 4.6-1.2 8-5.7 8-10.7V5.5L12 2Zm0 2.2 6 2.6v5.5c0 3.8-2.4 7.3-6 8.4-3.6-1.1-6-4.6-6-8.4V6.8l6-2.6Z"/></svg>
+                      </span>
+                      <input class="form-control searchable-input" id="state-search" type="search" placeholder="Select State" autocomplete="off" data-state-search aria-autocomplete="list" aria-expanded="false" aria-controls="state-options" required>
+                      <input type="hidden" name="state" data-state-value required>
+                      <div class="searchable-options" id="state-options" data-state-options role="listbox"></div>
+                    </div>
+                    <div class="form-text">Please select your State.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="city-search">City / Agricultural Region *</label>
+                    <div class="searchable-select" data-searchable-city>
+                      <span class="field-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 10.1A3.1 3.1 0 1 1 12 5.9a3.1 3.1 0 0 1 0 6.2Z"/></svg>
+                      </span>
+                      <input class="form-control searchable-input" id="city-search" type="search" placeholder="Select Agricultural City" autocomplete="off" data-city-search aria-autocomplete="list" aria-expanded="false" aria-controls="city-options" disabled required>
+                      <input type="hidden" name="city" data-city-value required>
+                      <div class="searchable-options" id="city-options" data-city-options role="listbox"></div>
+                    </div>
+                    <div class="form-text">The city list updates after selecting a state.</div>
+                  </div>
+                </div>
+
+                <div class="location-message d-none" data-location-message role="alert"></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="temperature">Temperature (&deg;C)</label>
+              <input class="form-control" id="temperature" name="temperature" type="number" min="-20" max="60" step="0.1" {% if not weather_enabled %}required{% endif %}>
+              <div class="form-text">Used with soil readings to improve crop suitability.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="humidity">Humidity (%)</label>
+              <input class="form-control" id="humidity" name="humidity" type="number" min="0" max="100" step="0.1" {% if not weather_enabled %}required{% endif %}>
+              <div class="form-text">Use a recent field or local weather reading.</div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" data-ripple>
+              <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+              Recommend crop
+            </button>
+            <button class="btn btn-outline-secondary" type="reset" data-ripple>Reset</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

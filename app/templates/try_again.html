@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block body %}
+<section class="result-band">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="result-card text-center">
+          <span class="badge text-bg-warning mb-3">Try again</span>
+          <h1>Sorry, the request could not be processed.</h1>
+          <p class="text-secondary">Please check your inputs and run the prediction again.</p>
+          <div class="form-actions justify-content-center">
+            <a class="btn btn-primary" href="{{ url_for('home') }}">Back to dashboard</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
